@@ -276,12 +276,12 @@ const out=(html,key,data={})=>{$('#out').innerHTML=html;if(key){setR(key,{...dat
 function addRep(key,pdf){const p=curP();p.rep=p.rep||[];let sum=null;try{sum=sumOf(key)}catch(e){}p.rep.push({id:'r'+Date.now()+Math.random().toString(36).slice(2,6),key,title:pdf.title,sum,pdf});save()}
 const fail=e=>{$('#out').innerHTML=bn('e','⚠ '+(e.message||e))};
 const act=fn=>`<div class="np bar"><button onclick="${fn}()">احسب</button><button class="s" onclick="saveTest('${S.v}')">احفظ في التقرير الشامل</button><button class="s" onclick="pdfOut()">PDF</button><button class="s" onclick="xlsxTest()">Excel</button></div><div id="out">${(R(S.v)||{}).html||''}</div>`;
-function saveTest(k){const r=R(k);if(!r||!r.pdf){$('#out').insertAdjacentHTML('afterbegin',bn('w','احسب الاختبار الأول، وبعدين احفظه.'));return}addRep(k,r.pdf);$('#out').insertAdjacentHTML('afterbegin',bn('o','اتحفظ في التقرير الشامل ✓ (الخانة دي بتتضاف لكل ما تحفظ)'))}
-const TT={sieve:'المناخل',att:'حدود أتربيرج',proc:'بروكتور المعدل',sc:'المخروط الرملي',plate:'تحميل اللوحة',aashto:'AASHTO',uscs:'USCS',sg:'الوزن النوعي للركام',all:'التقرير الشامل'};
-const SD={sieve:'D6913',att:'D4318',proc:'D1557',sc:'D1556',plate:'D1196',aashto:'M145',uscs:'D2487',sg:'C127',all:'PDF'};
-const HT={all:['Consolidated Project Report','One-page PDF + Excel workbook (all tests)'],home:['حاسبة الاختبارات الجيوتقنية','ASTM · AASHTO · يعمل بدون إنترنت'],sieve:['حاسبة اختبار المناخل','Sieve Analysis · ASTM D6913'],att:['حاسبة حدود أتربيرج','Atterberg Limits · ASTM D4318'],proc:['حاسبة اختبار بروكتور المعدل','Modified Proctor · ASTM D1557'],sc:['حاسبة اختبار المخروط الرملي','Sand Cone Method · ASTM D1556'],plate:['حاسبة اختبار تحميل اللوحة','Static Plate Load · ASTM D1196'],aashto:['تصنيف التربة AASHTO','AASHTO M145 · Group Index'],uscs:['التصنيف الموحد للتربة','Unified Soil Classification · ASTM D2487'],sg:['الوزن النوعي للركام الخشن','Coarse Aggregate Specific Gravity · ASTM C127']};
-const IC={sieve:['📊',215],att:['💧',195],proc:['🔨',28],sc:['⏳',45],plate:['⭕',270],aashto:['🛣️',160],uscs:['🧭',330],sg:['🪨',12],all:['📑',150]};
-const GR=[['التربة',['sieve','att','proc','sc','plate']],['التصنيف',['aashto','uscs']],['الركام الخشن',['sg']],['المشروع',['all']]];
+function saveTest(k){const r=R(k);if(!r||!r.pdf){$('#out').insertAdjacentHTML('afterbegin',bn('w','احسب الاختبار الأول، وبعدين احفظه.'));return}if(isRepSaved(k,r.pdf)){$('#out').insertAdjacentHTML('afterbegin',bn('o','الاختبار ده محفوظ قبل كده في التقرير الشامل ✓ (ما اتضافش تاني)'));return}addRep(k,r.pdf);$('#out').insertAdjacentHTML('afterbegin',bn('o','اتحفظ في التقرير الشامل ✓'))}
+const TT={sieve:'المناخل',att:'حدود أتربيرج',proc:'بروكتور المعدل',sc:'المخروط الرملي',plate:'تحميل اللوحة',aashto:'AASHTO',uscs:'USCS',sg:'الوزن النوعي للركام',dpl:'تحميل اللوحة الديناميكي',all:'التقرير الشامل'};
+const SD={sieve:'D6913',att:'D4318',proc:'D1557',sc:'D1556',plate:'D1196',aashto:'M145',uscs:'D2487',sg:'C127',dpl:'E2583',all:'PDF'};
+const HT={all:['Consolidated Project Report','One-page PDF + Excel workbook (all tests)'],home:['حاسبة الاختبارات الجيوتقنية','ASTM · AASHTO · يعمل بدون إنترنت'],sieve:['حاسبة اختبار المناخل','Sieve Analysis · ASTM D6913'],att:['حاسبة حدود أتربيرج','Atterberg Limits · ASTM D4318'],proc:['حاسبة اختبار بروكتور المعدل','Modified Proctor · ASTM D1557'],sc:['حاسبة اختبار المخروط الرملي','Sand Cone Method · ASTM D1556'],plate:['حاسبة اختبار تحميل اللوحة','Static Plate Load · ASTM D1196'],aashto:['تصنيف التربة AASHTO','AASHTO M145 · Group Index'],uscs:['التصنيف الموحد للتربة','Unified Soil Classification · ASTM D2487'],dpl:['حاسبة اختبار تحميل اللوحة الديناميكي','Dynamic Plate Load (LWD) · ASTM E2583'],sg:['الوزن النوعي للركام الخشن','Coarse Aggregate Specific Gravity · ASTM C127']};
+const IC={sieve:['📊',215],att:['💧',195],proc:['🔨',28],sc:['⏳',45],plate:['⭕',270],aashto:['🛣️',160],uscs:['🧭',330],sg:['🪨',12],dpl:['🔔',200],all:['📑',150]};
+const GR=[['التربة',['sieve','att','proc','sc','plate','dpl']],['التصنيف',['aashto','uscs']],['الركام الخشن',['sg']],['المشروع',['all']]];
 const SHEET={60:{area:2826,rows:[[22,0.7172,0.25],[43,1.4018,0.5],[87,2.8362,1],[130,4.238,1.5],[130,4.238,1.5],[217,7.0742,2.5],[303,9.8778,3.5],[390,12.714,4.5],[303,9.8778,3.5],[217,7.0742,2.5],[130,4.238,1.5],[43,1.4018,0.5],[0,0,0]]},
 45:{area:1589.63,rows:[[12,0.3912,0.25],[24.5,0.7987,0.5],[49,1.5974,1],[73,2.3798,1.5],[73,2.3798,1.5],[122,3.9772,2.5],[170.5,5.5583,3.5],[219.5,7.1557,4.5],[170.5,5.5583,3.5],[122,3.9772,2.5],[73,2.3798,1.5],[49,1.5974,1],[24.5,0.7987,0.5],[0,0,0]]}};
 const pmap=r=>Object.fromEntries(r.rows.map(x=>[x.s,x.p]));
@@ -369,7 +369,7 @@ function chart(ser,o={}){
     h+=`<line x1="${L}" x2="${Wd-R}" y1="${yy}" y2="${yy}" style="stroke:var(--bd)"/><text x="${L-8}" y="${yy+4}" text-anchor="end" font-size="12" style="fill:var(--mu)">${(+yv).toFixed(dy)}</text>`}
   const xticks=[];if(o.logx){for(let i=0;i<=4;i++){const xv=X0+(X1-X0)*i/4;xticks.push(10**xv)}}else{for(let v=X0;v<=X1+1e-9;v+=xst)xticks.push(+v.toFixed(8))}
   xticks.forEach(v=>{const xx=px(v);h+=`<line x1="${xx}" x2="${xx}" y1="${TP}" y2="${H-B}" style="stroke:var(--bd);opacity:.6"/><text x="${xx}" y="${H-B+18}" text-anchor="middle" font-size="12" style="fill:var(--mu)">${o.logx?String(+(+v).toPrecision(2)):(o.xint&&(v<1||v>o.xint)?'':(+v).toFixed(dx))}</text>`});
-  ser.forEach(s=>{const c=s.c||'#17604f';if(s.line&&s.pts.length>1)h+=`<polyline fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" points="${(s.smooth?smoothPts(s.pts):s.pts).map(p=>px(p[0])+','+py(p[1])).join(' ')}"/>`;if(s.dots)s.pts.forEach(p=>h+=`<circle cx="${px(p[0])}" cy="${py(p[1])}" r="4" fill="${c}" stroke="#fff" stroke-width="1.5"/>`)});
+  ser.forEach(s=>{const c=s.c||'#17604f';if(s.line&&s.pts.length>1)h+=`<polyline fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" points="${(s.smooth?(o.logx?smoothPts(s.pts.map(p=>[Math.log10(p[0]),p[1]])).map(p=>[10**p[0],p[1]]):smoothPts(s.pts)):s.pts).map(p=>px(p[0])+','+py(p[1])).join(' ')}"/>`;if(s.dots)s.pts.forEach(p=>h+=`<circle cx="${px(p[0])}" cy="${py(p[1])}" r="4" fill="${c}" stroke="#fff" stroke-width="1.5"/>`)});
   if(o.marks){let mi=0;o.marks.forEach(([lab,v,c])=>{if(!(v>0))return;const xx=px(v);if(xx<L||xx>Wd-R)return;
     const fmtV=(+v).toFixed(v<1?3:2),cx=Math.max(L+34,Math.min(Wd-R-34,xx)),ty=TP+12+mi*14,y1=TP+46,y2=H-B;mi++;
     h+=`<line x1="${xx}" y1="${y1}" x2="${xx}" y2="${y2-10}" stroke="${c}" stroke-width="2.2"/><polygon points="${xx-6},${y2-11} ${xx+6},${y2-11} ${xx},${y2}" fill="${c}"/>`;
@@ -485,7 +485,7 @@ function runProc(){try{saveIn();const mt=$('#mt').value,sp=PM[mt],vol=n('vol')||
   const peak={x:omc,y:mdd,xl:'OMC '+omcR.toFixed(1)+' %',yl:'MDD '+mdd.toFixed(3)+' g/cm³'};
   const ser=[{pts,line:1,smooth:1,dots:1,c:'#12a150'}];
   const html=`<p class="k">OMC ${omcR.toFixed(1)}% · MDD ${f(mdd,3)} g/cm³</p><p class="hp">الطريقة ${mt} (قالب ${sp.mold} بوصة، ${sp.blows} ضربة/طبقة، 5 طبقات) · القيم من أعلى نقطة في الجدول</p>`+chart(ser,{xl:'المحتوى المائي %',yl:'الكثافة الجافة g/cm³',peak});
-  out(html,'proc',{omc,mdd,pdf:{raw:{mm,vol,pts:pts.map(p=>[p[0],p[2]])},title:'Modified Proctor Compaction Report · ASTM D1557',sub:'Moisture-density relationship',rows:[['Method',mt+' · '+sp.mold+'-in mold · '+sp.blows+' blows per layer · 5 layers'],['Mold mass (g)',f(mm,0)],['Mold volume (cm³)',f(vol,0)],['Optimum water content, OMC (%)',omcR.toFixed(1)],['Maximum dry density, MDD (g/cm³)',f(mdd,3)],['Basis','Highest point of the measured data']],table:{head:['Water content (%)','Dry density (g/cm³)'],rows:pts.map(p=>[f(p[0],1),f(p[1],3)])},chart:{series:ser,o:{xl:'Water content (%)',yl:'Dry density (g/cm³)',peak}}}})}catch(e){fail(e)}}
+  out(html,'proc',{omc,mdd,pdf:{raw:{mm,vol,pts:pts.map(p=>[p[0],p[2]])},title:'Modified Proctor Compaction Report · ASTM D1557',sub:'Moisture-density relationship',rows:[['Method',mt+' · '+sp.mold+'-in mold · '+sp.blows+' blows per layer · 5 layers'],['Mold mass (g)',f(mm,0)],['Mold volume (cm³)',f(vol,0)],['Optimum water content, OMC (%)',omcR.toFixed(1)],['Maximum dry density, MDD (g/cm³)',f(mdd,3)],['Basis','Highest point of the measured data']],table:{head:['Point','Water content (%)','Mold + wet soil (g)','Wet density (g/cm³)','Dry density (g/cm³)'],rows:pts.map((p,i)=>[i+1,f(p[0],1),f(p[2],1),f(p[1]*(1+p[0]/100),3),f(p[1],3)])},chart:{series:ser,o:{xl:'Water content (%)',yl:'Dry density (g/cm³)',peak}}}})}catch(e){fail(e)}}
 
 // ---------- sand cone: points as columns, several points in one report
 const SC_F=[['rho','كثافة الرمل للمخروط (g/cm³)','Sand density of this cone (g/cm³)'],['cn','وزن الرمل في المخروط (g)','Sand weight in cone (g)'],['ic','وزن الجرة + الرمل قبل (g)','Jar + sand before (g)'],['fc','وزن الجرة + الرمل بعد (g)','Jar + sand after (g)'],['sw','وزن التربة الرطبة المستخرجة (g)','Wet soil extracted (g)'],['mw','نسبة المحتوى المائي (%)','Moisture content (%)']];
@@ -524,8 +524,8 @@ function scPdfFrom(all){const cols=(all||[]).filter(r=>!r.err);if(!cols.length)r
   const L=cols,hd=['Parameter',...L.map(r=>'P'+r.no)];
   const line=(lab,fn)=>[lab,...L.map(fn)];
   return{title:'Sand Cone Density Report · ASTM D1556',sub:'Multiple test points ('+L.length+')',raw:{cols:L.map(r=>({no:r.no,rho:r.raw.rho,cn:r.raw.cn,ic:r.raw.ic,fc:r.raw.fc,sw:r.raw.sw,mw:r.raw.mw,mdd:r.mdd,m:r.m}))},
-    rows:[['Number of test points',L.length],['Average dry density (g/cm³)',f(avg,3)],['Minimum relative compaction (%)',minC==null?'–':f(minC,1)],['Points not meeting requirement',fails],['Overall verdict',!allOk?'–':(fails?'Non-compliant':'Compliant')]],
-    chart:L.every(r=>r.c!=null)&&L.length>1?{series:[{pts:L.map((r,i)=>[i+1,r.c]),line:1,dots:1},{pts:[[1,L[0].m],[L.length,L[0].m]],line:1,c:'#d01818'}],o:{xl:'Test point (P1, P2 ...)',yl:'Relative compaction (%) · red line = required',x0:0,x1:L.length+1,xint:L.length}}:null,table:{head:hd,rows:[line('Sand density of cone (g/cm³)',r=>f(r.raw.rho,3)),line('Sand weight in cone (g)',r=>f(r.raw.cn,1)),line('Jar + sand before (g)',r=>f(r.raw.ic,2)),line('Jar + sand after (g)',r=>f(r.raw.fc,2)),line('Wet soil extracted (g)',r=>f(r.raw.sw,2)),line('Moisture content (%)',r=>f(r.w,1)),line('Hole volume (cm³)',r=>f(r.vol,0)),line('Wet density (g/cm³)',r=>f(r.wd,3)),line('Dry density (g/cm³)',r=>f(r.dd,3)),line('MDD (g/cm³)',r=>r.mdd?f(r.mdd,3):'–'),line('Relative compaction (%)',r=>r.c==null?'–':f(r.c,1)),line('Required (%)',r=>r.m),line('Result',r=>r.ok==null?'–':(r.over?'Over-compaction (not acceptable)':(r.ok?'Compliant':'Non-compliant')))]}}}
+    rows:[['Number of test points',L.length],['Average dry density (g/cm³)',f(avg,3)],['Minimum relative compaction (%)',minC==null?'–':f(minC,1)],['Points not meeting requirement',fails]],
+    table:{head:hd,rows:[line('Sand density of cone (g/cm³)',r=>f(r.raw.rho,3)),line('Sand weight in cone (g)',r=>f(r.raw.cn,1)),line('Jar + sand before (g)',r=>f(r.raw.ic,2)),line('Jar + sand after (g)',r=>f(r.raw.fc,2)),line('Wet soil extracted (g)',r=>f(r.raw.sw,2)),line('Moisture content (%)',r=>f(r.w,1)),line('Hole volume (cm³)',r=>f(r.vol,0)),line('Wet density (g/cm³)',r=>f(r.wd,3)),line('Dry density (g/cm³)',r=>f(r.dd,3)),line('MDD (g/cm³)',r=>r.mdd?f(r.mdd,3):'–'),line('Relative compaction (%)',r=>r.c==null?'–':f(r.c,1)),line('Required (%)',r=>r.m),line('Result',r=>r.ok==null?'–':(r.over?'Over-compaction (not acceptable)':(r.ok?'Compliant':'Non-compliant')))]}}}
 function scPdf(){return scPdfFrom((R('sc')||{}).cols)}
 
 // ---------- plate: stage sequence from the design load D
@@ -564,7 +564,7 @@ function runPlate(){try{saveIn();const dia=+$('#dia').value,diaMM=dia*10,ref=n('
   if(!sdR)throw'أدخل قراءات الديالات عند الحمل التصميمي (صف SD) على الأقل';
   const swR=rows.find(r=>r.t==='SW');
   const sd=sdR.m,hasSW=!!swR,sw=hasSW?swR.m:null,delta=hasSW?sw-sd:null,swPass=hasSW?delta<=0.2:null;
-  const sCm=sd/10,Dn=2*sCm,mu=soil=='sand'?0.30:0.27,N=1-mu*mu,rCm=dia/2,X=N/Dn*(D*Math.PI*rCm),res=X/10.2,th=soil=='sand'?60:50,pass=res>=th;
+  const sCm=sd/10,Dn=2*sCm,mu=soil=='sand'?0.30:0.27,N=1-mu*mu,rCm=dia/2,X=N/Dn*(D*Math.PI*rCm),res=X/10.2,th=soil=='sand'?65:50,pass=res>=th;
   const peakJ=Math.max(...rows.filter(r=>r.t!=='U').map(r=>r.j),sdR.j);
   const load=[];let last=0;rows.forEach(r=>{if(r.j<=peakJ&&r.t!=='U'&&r.p>last){load.push(r);last=r.p}});
   let k=null;try{if(load.length>=3)k=plateCalc(diaMM,load.map(r=>[r.p*98.0665*area,r.m]),ref).k}catch(e){}
@@ -587,7 +587,7 @@ function runAASHTO(){try{saveIn();const r=getSieve(),a=getAtt(false),p=pmap(r),c
   const html=sieveHTML(r,cem,prep)+attHTML(a)+`<p class="k">${c.label}</p><p>${interp}</p>`+achart;
   setR('sieve',{p:pmap(r),html:sieveHTML(r,cem,prep),pdf:sp});
   setR('att',{ll:a.ll,pl:a.pl,pi:a.pi,np:a.np,html:attHTML(a),pdf:attPdf(a)});
-  out(html,'aashto',{label:c.label,g:c.g,gi:c.gi,pdf:{title:'AASHTO M145 Soil Classification Report',sub:'Group Index method',rows:[['P10 (%)',f(p[2],1)],['P40 (%)',f(p[.425],1)],['P200 (%)',f(p[.075],1)],['Liquid limit, LL (%)',a.np?'NP':a.ll],['Plasticity index, PI (%)',a.np?'NP':a.pi],['Group classification',c.g],['Group index, GI',c.gi],['Classification',c.label],['Subgrade rating',/^A-[123]/.test(c.g)?'Excellent to good':'Fair to poor']],raw:{sieve:{I:n('im'),pan:r.pan,rows:r.rows.map(x=>({l:x.l,size:x.s,ret:x.r}))},att:attPdf(a).raw},table:sp.table,chart:a.np?null:{series:[{pts:[[a.ll,a.pi]]}],o:{kind:'aashto',grp:c.g}},chart2:sp.chart}})}catch(e){fail(e)}}
+  out(html,'aashto',{label:c.label,g:c.g,gi:c.gi,pdf:{title:'AASHTO M145 Soil Classification Report',sub:'Group Index method',rows:[['P10 (%)',f(p[2],1)],['P40 (%)',f(p[.425],1)],['P200 (%)',f(p[.075],1)],['Liquid limit, LL (%)',a.np?'NP':a.ll],['Plasticity index, PI (%)',a.np?'NP':a.pi],['Group classification',c.g],['Group index, GI',c.gi],['Classification',c.label],['Subgrade rating',/^A-[123]/.test(c.g)?'Excellent to good':'Fair to poor']],raw:{sieve:{I:n('im'),pan:r.pan,rows:r.rows.map(x=>({l:x.l,size:x.s,ret:x.r}))},att:attPdf(a).raw},table:sp.table,chart:a.np?null:{series:[{pts:[[a.ll,a.pi]]}],o:{kind:'aashto',grp:c.g}},chart2:smoothCh(sp.chart)}})}catch(e){fail(e)}}
 VW.uscs=()=>sec('المناخل · D6913',sieveBlock())+sec('حدود أتربيرج · D4318',attBlock()+hp('مطلوبة فقط إذا كانت النواعم 5% أو أكثر.'))+sec('شروط العينة',`<div class="g">${SEL('org','تربة عضوية؟',YN,0)}</div>`)+act('runUSCS');
 function runUSCS(){try{saveIn();const r=getSieve(),p=pmap(r),need=r.f>=5,a=getAtt(!need),og=+$('#org').value===1;
   if(need&&!a)throw'النواعم ≥ 5%: أدخل بيانات حدود أتربيرج';
@@ -597,7 +597,7 @@ function runUSCS(){try{saveIn();const r=getSieve(),p=pmap(r),need=r.f>=5,a=getAt
   const html=warn+sieveHTML(r,0,prep)+`<p class="k">${c[0]}</p><p>${c[1]}</p>`;
   setR('sieve',{p:pmap(r),html:sieveHTML(r,0,prep),pdf:sp});
   if(a)setR('att',{ll:a.ll,pl:a.pl,pi:a.pi,np:a.np,html:attHTML(a),pdf:attPdf(a)});
-  out(html,'uscs',{symbol:c[0],name:c[1],pdf:{title:'Unified Soil Classification Report · ASTM D2487',sub:'USCS classification',rows:[['Group symbol',c[0]],['Group name',c[1]],['Gravel (%)',f(r.g,1)],['Sand (%)',f(r.s,1)],['Fines (%)',f(r.f,1)],['Coefficient of uniformity, Cu',f(r.cu)],['Coefficient of curvature, Cc',f(r.cc)],...(a?[['Liquid limit, LL (%)',a.np?'NP':a.ll],['Plasticity index, PI (%)',a.np?'NP':a.pi]]:[])],raw:{sieve:{I:n('im'),pan:r.pan,rows:r.rows.map(x=>({l:x.l,size:x.s,ret:x.r}))},att:a?attPdf(a).raw:null,org:og?1:0},table:sp.table,chart:sp.chart}})}catch(e){fail(e)}}
+  out(html,'uscs',{symbol:c[0],name:c[1],pdf:{title:'Unified Soil Classification Report · ASTM D2487',sub:'USCS classification',rows:[['Group symbol',c[0]],['Group name',c[1]],['Gravel (%)',f(r.g,1)],['Sand (%)',f(r.s,1)],['Fines (%)',f(r.f,1)],['Coefficient of uniformity, Cu',f(r.cu)],['Coefficient of curvature, Cc',f(r.cc)],...(a?[['Liquid limit, LL (%)',a.np?'NP':a.ll],['Plasticity index, PI (%)',a.np?'NP':a.pi]]:[])],raw:{sieve:{I:n('im'),pan:r.pan,rows:r.rows.map(x=>({l:x.l,size:x.s,ret:x.r}))},att:a?attPdf(a).raw:null,org:og?1:0},table:sp.table,chart:smoothCh(sp.chart)}})}catch(e){fail(e)}}
 
 // ---------- specific gravity
 VW.sg=()=>sec('الأوزان',`<div class="g">${F('ga','A: وزن العينة الجافة في الهواء (g)')}${F('gb','B: وزن العينة SSD في الهواء (g)')}${F('gc','C: وزن العينة المغمورة في الماء (g)')}${F('gm','أقصى مقاس اسمي (مم)')}</div>`)+act('runSG');
@@ -636,13 +636,14 @@ function sumOf(k){const r=R(k),P=projData(),isV=P.stype==='villa';
   if(k==='att'&&r){Object.assign(base,{test:'Atterberg limits',std:'ASTM D4318',result:r.np?'Non-plastic (NP)':`LL ${r.ll} · PL ${r.pl} · PI ${r.pi}`})}
   if(k==='proc'&&r){Object.assign(base,{test:'Modified Proctor',std:'ASTM D1557',result:`OMC ${(Math.round(r.omc*10)/10).toFixed(1)} % · MDD ${f(r.mdd,3)} g/cm³`})}
   if(k==='sc'){const cols=((R('sc')||{}).cols||[]).filter(x=>!x.err);if(cols.length){const cs=cols.filter(x=>x.c!=null).map(x=>x.c),mn=cs.length?Math.min(...cs):null,fails=cols.filter(x=>x.ok===false).length;
-    Object.assign(base,{test:'Sand cone density',std:'ASTM D1556',result:`${cols.length} point(s) · min. compaction ${mn==null?'–':f(mn,1)} %`,verdict:cols.every(x=>x.ok!=null)?(fails?'Non-compliant':'Compliant'):'–'})}}
+    Object.assign(base,{test:'Sand cone density',std:'ASTM D1556',result:`${cols.length} point(s) · min. compaction ${mn==null?'–':f(mn,1)} %`})}}
   if(k==='plate'&&r){Object.assign(base,{test:'Static plate load test',std:'ASTM D1196',result:`Bearing result ${f(r.res,1)} · k ${r.k==null?'–':f(r.k,1)} MN/m³`,verdict:r.pass?'Pass':'Fail',layer:(r.layerNo&&r.layerNo!=='–')?`Layer ${r.layerNo}`:'–',ltype:({stop:'Stop level',found:'Foundation level',exc:'Excavation soil'})[r.ltype]||'–'})}
   if(k==='aashto'&&r){Object.assign(base,{test:'AASHTO M145 classification',std:'AASHTO M145',result:r.label||'–'})}
   if(k==='uscs'&&r){Object.assign(base,{test:'Unified soil classification',std:'ASTM D2487',result:(r.symbol||'')+(r.name?' · '+r.name:'')})}
+  if(k==='dpl'&&r){Object.assign(base,{test:'Dynamic plate load (LWD)',std:'ASTM E2583',result:`E = ${f(r.E,1)} MPa · CoV ${f(r.cov,1)} %`,verdict:r.ok==null?'–':(r.ok?'Pass':'Fail')})}
   if(k==='sg'&&r){Object.assign(base,{test:'Specific gravity (coarse aggregate)',std:'ASTM C127',result:`Absorption ${f(r.abs)} %`})}
   return base}
-const SUMK=['sieve','att','proc','sc','plate','aashto','uscs','sg'];
+const SUMK=['sieve','att','proc','sc','plate','dpl','aashto','uscs','sg'];
 function delRep(i){const p=curP();p.rep.splice(i,1);save();render()}
 function clearRep(){if(confirm('Remove all tests from the consolidated report?')){curP().rep=[];save();render()}}
 
@@ -787,7 +788,7 @@ function kvGrid(d,x,y,w,rows,ncol,fs,pad,draw,lf){ncol=Math.max(1,ncol);const gw
 function tableBox(d,x,y,w,head,rows,fs,pad,draw,opt){opt=opt||{};if(opt.boldFirst==null)opt.boldFirst=rows.some(r=>isNaN(parseFloat(String(r[0]).replace(/[^0-9.+-]/g,''))||NaN)||/[A-Za-z]/.test(String(r[0])));const nc=head.length,lh=fs*0.352*1.18,all=[head,...rows.map(r=>r.map(v=>String(v==null?'':v)))];
   const nat=head.map((_,c)=>Math.max(...all.map((r,ri)=>PK.swAny(r[c]||'',fs,ri===0||(opt.boldFirst&&c===0)||vcol(r[c]||'')!==C.tx)))+2*pad);
   const tot=nat.reduce((a,b)=>a+b,0);let cw;
-  if(tot<=w)cw=nat.map(v=>v+(w-tot)*v/tot);else{const mins=head.map((_,c)=>Math.min(nat[c],Math.max(...all.map(r=>Math.max(...String(r[c]||'').split(/\s+/).map(t=>PK.swAny(t,fs,vcol(r[c]||'')!==C.tx)))))+2*pad));
+  if(tot<=w)cw=nat.map(v=>v+(w-tot)*v/tot);else{const mins=head.map((_,c)=>Math.min(nat[c],Math.max(...all.map(r=>Math.max(...String(r[c]||'').split(/\s+/).map(t=>PK.swAny(t,fs,true)))))+2*pad));
     let rem=w-mins.reduce((a,b)=>a+b,0);if(rem<0){cw=nat.map(v=>v*w/tot)}else{const ex=nat.map((v,i)=>v-mins[i]),et=ex.reduce((a,b)=>a+b,0)||1;cw=mins.map((m,i)=>m+rem*ex[i]/et)}}
   let yy=y;const hh=(r0)=>{const n=Math.max(...r0.map((t,c)=>PK.wrap(t,fs,true,cw[c]-2*pad).length));return n*lh+2*pad};
   const rh=r=>Math.max(...r.map((t,c)=>PK.wrap(t,fs,(opt.boldFirst&&c===0)||vcol(t)!==C.tx,cw[c]-2*pad).length))*lh+2*pad;
@@ -840,7 +841,7 @@ function trySingle(spec,ctx,k){const d=new PK.Doc(),W=PW-2*M,fs=7.6*k,pad=1.0*k,
   if(hasT||charts.length){
     const wide=hasT&&spec.table.head.length>5;
     if(hasT&&charts.length&&!wide){
-      const tw=Math.min(W*0.44,Math.max(62,W*0.36));
+      const tw=Math.min(W*0.5,Math.max(62,W*0.36,spec.table.head.length*17));
       const th=tableBox(d,0,0,tw,spec.table.head,spec.table.rows,fs,pad,false,{});
       const lab=secBar(d,M,y,tw,'DATA',7.4*k)+0.8;
       const needT=lab+th;
@@ -864,7 +865,7 @@ function trySingle(spec,ctx,k){const d=new PK.Doc(),W=PW-2*M,fs=7.6*k,pad=1.0*k,
   footer(d,ctx,k,footY0,footH);
   return{doc:d,ok:over<=0.01,over}}
 // ---------- consolidated ----------
-const KEYS={sieve:['Gravel (%)','Sand (%)','Fines passing No. 200 (%)','Coefficient of uniformity, Cu','Coefficient of curvature, Cc'],att:['Liquid limit, LL (%)','Plastic limit, PL (%)','Plasticity index, PI (%)'],proc:['Optimum water content, OMC (%)','Maximum dry density, MDD (g/cm³)'],sc:['Number of test points','Average dry density (g/cm³)','Minimum relative compaction (%)','Overall verdict'],plate:['Plate diameter (cm)','Level type','Calculated result','Acceptance limit','Bearing verdict','Swell verdict'],aashto:['Group classification','Group index, GI','Classification','Subgrade rating'],uscs:['Group symbol','Group name','Gravel (%)','Sand (%)','Fines (%)'],sg:[]};
+const KEYS={sieve:['Gravel (%)','Sand (%)','Fines passing No. 200 (%)','Coefficient of uniformity, Cu','Coefficient of curvature, Cc'],att:['Liquid limit, LL (%)','Plastic limit, PL (%)','Plasticity index, PI (%)'],proc:['Optimum water content, OMC (%)','Maximum dry density, MDD (g/cm³)'],sc:['Number of test points','Average dry density (g/cm³)','Minimum relative compaction (%)','Points not meeting requirement'],plate:['Plate diameter (cm)','Level type','Calculated result','Acceptance limit','Bearing verdict','Swell verdict'],aashto:['Group classification','Group index, GI','Classification','Subgrade rating'],uscs:['Group symbol','Group name','Gravel (%)','Sand (%)','Fines (%)'],sg:[],dpl:['Mean elastic modulus, E (MPa)','Standard deviation (MPa)','Coefficient of variation (%)','Modulus verdict']};
 function layoutAll(items,ctx){let best=null;
   for(let k=1.2;k>=0.4;k-=0.03){const r=tryAll(items,ctx,k);if(r.ok){best=r;break}if(!best||r.over<best.over)best=r}return best.doc}
 function tryAll(items,ctx,k){const d=new PK.Doc(),W=PW-2*M,fs=7.2*k,pad=0.9*k;let y=M;
@@ -1129,17 +1130,14 @@ function xSC(sh,r,st,raw,NC){const cols=raw.cols,n=cols.length;
     const res=ok==null?'–':over?'Over-compaction (not acceptable)':(ok?'Compliant':'Non-compliant');
     sh.set(Rr[7],1+j,{f:`IF(NOT(ISNUMBER(${C}${Rr[5]+1})),"–",IF(${C}${Rr[5]+1}>100,"Over-compaction (not acceptable)",IF(${C}${Rr[5]+1}>=${C}${Rr[6]+1},"Compliant","Non-compliant")))`,v:res,s:st.calcT});
     out.push({dd,rc,ok,res})});
-  const rPn=Rr[7]+1;sh.set(rPn,0,{v:'Point no. (chart axis)',s:st.lab});cols.forEach((c,j)=>sh.set(rPn,1+j,{v:j+1,s:st.help(0)}));
+  const rPn=Rr[7]+1;
   sh.rowh[Rr[7]]=40;
   sh.cf(XK.ref(Rr[7],1)+':'+XK.ref(Rr[7],n),[{text:'Non-compliant',dxf:1},{text:'Over',dxf:1},{text:'Compliant',dxf:0}]);
   const last=XK.cn(n),first='B',row=k=>`${first}${Rr[k]+1}:${last}${Rr[k]+1}`;
   const ddv=out.map(o=>o.dd),rcs=out.filter(o=>o.rc!=null).map(o=>o.rc),fails=out.filter(o=>o.ok===false).length,allOk=out.every(o=>o.ok!=null);
   const refs={n:{f:`COUNT(${row(3)})`,v:n},avg:{f:`AVERAGE(${row(3)})`,v:ddv.reduce((a,b)=>a+b,0)/n},minc:{f:`IF(COUNT(${row(5)})=0,"–",MIN(${row(5)}))`,v:rcs.length?Math.min(...rcs):'–'},
-    fails:{f:`COUNTIF(${row(7)},"Non-compliant")+COUNTIF(${row(7)},"Over*")`,v:fails},
-    verdict:{f:`IF(COUNTIF(${row(7)},"–")>0,"–",IF(B{FAILS}>0,"Non-compliant","Compliant"))`,v:!allOk?'–':(fails?'Non-compliant':'Compliant'),needFails:1}};
-  const allC=out.every(o=>o.rc!=null);
-  const chart=(allC&&n>1)?{name:'Relative compaction',title:'Relative compaction per test point',series:[{name:'Relative compaction (%)',x:sh.rng(rPn,1,rPn,n),y:sh.rng(Rr[5],1,Rr[5],n),xv:cols.map((c,j)=>j+1),yv:out.map(o=>o.rc),line:1,color:'#17604f',marker:'circle',msize:7},{name:'Required (%)',x:sh.rng(rPn,1,rPn,n),y:sh.rng(Rr[6],1,Rr[6],n),xv:cols.map((c,j)=>j+1),yv:cols.map(c=>c.m),line:1,color:'#d01818',marker:'none',dash:'dash'}],xAx:{title:'Test point (P1, P2 ...)',min:0,max:n+1,major:1,nf:'0'},yAx:{title:'Relative compaction (%)'}}:null;
-  return{end:rPn+2,refs,chart}}
+    fails:{f:`COUNTIF(${row(7)},"Non-compliant")+COUNTIF(${row(7)},"Over*")`,v:fails}};
+  return{end:rPn+2,refs,chart:null}}
 
 // ================= EXCEL TEST SHEETS - part 2: plate, classification, SG, assembly =================
 function xPlate(sh,r,st,raw,NC,d){const rows=raw.rows,n=rows.length;
@@ -1180,7 +1178,7 @@ function xPlate(sh,r,st,raw,NC,d){const rows=raw.rows,n=rows.length;
     xAx:{title:'Stress (kg/cm², log scale)',log:1,min:0.1,max:hi,top:1},yAx:{title:'Settlement (mm)',rev:1,min:0,max:ymax}};
   return{end:r+1,refs,chart}}
 // ---------- AASHTO / USCS ----------
-function xAashto(sh,r,st,raw,NC){const sv=xSieve(sh,r,st,raw.sieve,NC);r=sv.end;
+function xAashto(sh,r,st,raw,NC){const sv=xSieve(sh,r,st,raw.sieve,NC);sv.chart.series[0].smooth=1;r=sv.end;
   const at=xAtt(sh,r,st,raw.att,NC);r=at.end;
   r=xSec(sh,r,'AASHTO M145 · GROUP CLASSIFICATION LOGIC',st,NC);
   const a=raw.att,np=!!a.np,llV=a.ll==null?0:a.ll,piV=np?0:a.pi,p10=sv.refs.p10.v,p40=sv.refs.p40.v,p200=sv.refs.p200.v,cls=aashto(p10,p40,p200,a.ll,a.pi,np);
@@ -1210,7 +1208,7 @@ function xAashto(sh,r,st,raw,NC){const sv=xSieve(sh,r,st,raw.sieve,NC);r=sv.end;
       {name:'Sample',x:sh.addr(rs,1),y:sh.addr(rs,2),xv:[llV],yv:[piV],color:'#d01818',marker:'circle',msize:10}],xAx:{title:'Liquid limit, LL (%)',min:0,max:100,major:10},yAx:{title:'Plasticity index, PI (%)',min:0,max:70,major:10}})}
   charts.push(sv.chart);
   return{end:r+1,refs,charts}}
-function xUscs(sh,r,st,raw,NC){const sv=xSieve(sh,r,st,raw.sieve,NC);r=sv.end;let at=null;
+function xUscs(sh,r,st,raw,NC){const sv=xSieve(sh,r,st,raw.sieve,NC);sv.chart.series[0].smooth=1;r=sv.end;let at=null;
   if(raw.att){at=xAtt(sh,r,st,raw.att,NC);r=at.end}
   r=xSec(sh,r,'USCS (ASTM D2487) · CLASSIFICATION LOGIC',st,NC);
   const a=raw.att,p4=sv.refs.p4.v,p200=sv.refs.p200.v,gr=100-p4,sa=p4-p200,cu=sv.refs.cu.v,cc=sv.refs.cc.v,org=raw.org?1:0;
@@ -1257,10 +1255,11 @@ const XMAP={
  sieve:(R)=>({'Initial dry mass (g)':{...R.I,nf:1},'Mass balance error (%)':{...R.err,nf:2},'Gravel (%)':{...R.g,nf:1},'Sand (%)':{...R.s,nf:1},'Fines passing No. 200 (%)':{...R.fines,nf:1},'D10 (mm)':{...R.d10,nf:3},'D30 (mm)':{...R.d30,nf:3},'D60 (mm)':{...R.d60,nf:3},'Coefficient of uniformity, Cu':{...R.cu,nf:2},'Coefficient of curvature, Cc':{...R.cc,nf:2}}),
  att:(R)=>({'Liquid limit, LL (%)':{...R.LL,nf:0},'Plastic limit, PL (%)':{...R.PL,nf:0},'Plasticity index, PI (%)':{...R.PI,nf:0}}),
  proc:(R)=>({'Mold mass (g)':{...R.mm,nf:0},'Mold volume (cm³)':{...R.vol,nf:0},'Optimum water content, OMC (%)':{...R.omc,nf:1},'Maximum dry density, MDD (g/cm³)':{...R.mdd,nf:3}}),
- sc:(R)=>({'Number of test points':{...R.n,nf:0},'Average dry density (g/cm³)':{...R.avg,nf:3},'Minimum relative compaction (%)':{...R.minc,nf:1},'Points not meeting requirement':{...R.fails,nf:0},'Overall verdict':{...R.verdict,txt:1}}),
+ sc:(R)=>({'Number of test points':{...R.n,nf:0},'Average dry density (g/cm³)':{...R.avg,nf:3},'Minimum relative compaction (%)':{...R.minc,nf:1},'Points not meeting requirement':{...R.fails,nf:0}}),
  plate:(R)=>({'Plate diameter (cm)':{...R.dia,nf:0},'Design stress (kg/cm²)':{...R.D,nf:2},'Dry settlement, SD (mm)':{...R.sd,nf:2},'Soaked settlement, SW (mm)':{...R.sw,nf:2},'Swell, ΔS = SW − SD (mm)':{...R.dl,nf:2},'Swell verdict':{...R.sv,txt:1},'Denominator, 2 × SD (cm)':{...R.dn,nf:4},'Calculated result':{...R.res,nf:1},'Acceptance limit':{...R.lim,nf:0},'Bearing verdict':{...R.bv,txt:1},'Subgrade reaction, k (MN/m³)':{...R.k,nf:1}}),
  aashto:(R)=>({'P10 (%)':{...R.p10,nf:1},'P40 (%)':{...R.p40,nf:1},'P200 (%)':{...R.p200,nf:1},'Liquid limit, LL (%)':{...R.LL,nf:0},'Plasticity index, PI (%)':{...R.PI,nf:0},'Group classification':{...R.g,txt:1},'Group index, GI':{...R.gi,nf:0},'Classification':{...R.lab,txt:1},'Subgrade rating':{...R.rt,txt:1}}),
  uscs:(R)=>{const o={'Group symbol':{...R.sym,txt:1},'Group name':{...R.name,txt:1},'Gravel (%)':{...R.g,nf:1},'Sand (%)':{...R.s,nf:1},'Fines (%)':{...R.fines,nf:1},'Coefficient of uniformity, Cu':{...R.cu,nf:2},'Coefficient of curvature, Cc':{...R.cc,nf:2}};if(R.LL){o['Liquid limit, LL (%)']={...R.LL,nf:0};o['Plasticity index, PI (%)']={...R.PI,nf:0}}return o},
+ dpl:(R)=>{const o={'Plate diameter (mm)':{...R.dia,nf:0},"Poisson's ratio":{...R.nu,nf:2},'Seating drops':{...R.ns,nf:0},'Test drops used':{...R.nt,nf:0},'Mean peak stress (kPa)':{...R.s0,nf:1},'Mean peak deflection (mm)':{...R.d0,nf:3},'Mean elastic modulus, E (MPa)':{...R.E,nf:1},'Standard deviation (MPa)':{...R.sd,nf:2},'Coefficient of variation (%)':{...R.cov,nf:1}};if(R.req){o['Required minimum E (MPa)']={...R.req,nf:1};o['Modulus verdict']={...R.v,txt:1}}return o},
  sg:(R)=>({'Oven-dry specific gravity (OD)':{...R.od,nf:3},'Saturated surface-dry specific gravity (SSD)':{...R.ssd,nf:3},'Apparent specific gravity':{...R.app,nf:3},'Oven-dry bulk density (kg/m³)':{...R.odd,nf:0},'SSD bulk density (kg/m³)':{...R.ssdd,nf:0},'Water absorption (%)':{...R.abs,nf:2}})};
 function xTestSheet(wb,name,d,key,ctx,first){const st=xStyles(wb),raw=d.raw;
   const NC=Math.max(9,key==='sc'&&raw&&raw.cols?raw.cols.length+2:9);
@@ -1277,9 +1276,10 @@ function xTestSheet(wb,name,d,key,ctx,first){const st=xStyles(wb),raw=d.raw;
       else if(key==='plate')T=xPlate(sh,r,st,raw,NC,d);
       else if(key==='aashto')T=xAashto(sh,r,st,raw,NC);
       else if(key==='uscs')T=xUscs(sh,r,st,raw,NC);
-      else if(key==='sg')T=xSG(sh,r,st,raw,NC)}
+      else if(key==='sg')T=xSG(sh,r,st,raw,NC);
+      else if(key==='dpl')T=xDPL(sh,r,st,raw,NC)}
   }catch(e){console.error('xl builder',key,e);T=null;for(const k of Object.keys(sh.cells)){const[rr]=k.split(',').map(Number);if(rr>=r)delete sh.cells[k]}sh.merges=sh.merges.filter(m=>{const x=/(\d+):/.exec(m);return x&&+x[1]<=r});sh.images=sh.images}
-  let f={};if(T&&XMAP[key]){if(key==='sc'){const fl=T.refs.fails;T.refs.verdict.f=T.refs.verdict.f.replace('B{FAILS}','('+fl.f+')')}f=XMAP[key](T.refs)}
+  let f={};if(T&&XMAP[key]){f=XMAP[key](T.refs)}
   if(!T){ // fallback: static data table
     r=xSec(sh,r,'DATA',st,NC);const tb=d.table;if(tb){tb.head.forEach((t,i)=>sh.set(r,i,{v:t,s:st.th}));tb.rows.forEach((row,j)=>row.forEach((v,i)=>{const n=parseFloat(v);sh.set(r+1+j,i,{v:(String(v).trim()!==''&&isFinite(+v))?+v:v,s:st.txt})}));r+=tb.rows.length+2}
     sh.set(r,0,{v:'Static values (re-run and save the test again to include live formulas and charts).',s:st.note});r+=2}
@@ -1297,7 +1297,7 @@ function xTestSheet(wb,name,d,key,ctx,first){const st=xStyles(wb),raw=d.raw;
 async function xlCtx(){const P=projData();const srcs=[brandSrc(),...curLogos()];const imgs=(await Promise.all(srcs.map(s=>PK.loadImg(s)))).filter(Boolean);
   return{logos:imgs,xl:imgs,date:fmtDate(P.date)||'',repNo:P.reportNo||'',project:projRows()}}
 async function xBuildSingle(d,key){const ctx=await xlCtx(),wb=new XK.WB();xTestSheet(wb,'Report',d,key,ctx,true);return wb.build()}
-const XNAME={sieve:'Sieve',att:'Atterberg',proc:'Proctor',sc:'Sand cone',plate:'Plate load',aashto:'AASHTO',uscs:'USCS',sg:'Specific gravity'};
+const XNAME={sieve:'Sieve',att:'Atterberg',proc:'Proctor',sc:'Sand cone',plate:'Plate load',aashto:'AASHTO',uscs:'USCS',sg:'Specific gravity',dpl:'DPL (LWD)'};
 async function xBuildAll(E){const ctx=await xlCtx(),wb=new XK.WB(),st=xStyles(wb);
   const sum=wb.addSheet('Summary',{first:true,tab:'#0f4c3f',landscape:true});
   const NC=10;const head={title:'Consolidated Geotechnical Test Report',sub:E.length+' test(s) · summary of results'};
@@ -1311,13 +1311,43 @@ async function xBuildAll(E){const ctx=await xlCtx(),wb=new XK.WB(),st=xStyles(wb
     sum.set(rr,0,{v:(i+1)+' · '+(s.test||e.title),s:st.val});sum.set(rr,1,{v:s.std||'',s:st.txt});
     sum.set(rr,2,{v:s.result||'–',s:st.val});sum.merge(rr,2,rr,5,st.val);
     sum.set(rr,6,{v:s.layer||'–',s:st.txt});sum.set(rr,7,{v:s.ltype||'–',s:st.txt});
-    const vl=e.key==='plate'?'Bearing verdict':e.key==='sc'?'Overall verdict':null,cell=vl&&b.res[vl];
+    const vl=e.key==='plate'?'Bearing verdict':e.key==='dpl'?'Modulus verdict':null,cell=vl&&b.res[vl];
     if(cell)sum.set(rr,8,{f:`${q}!${XK.ref(cell.r,cell.c)}`,v:s.verdict||'–',s:st.calcT});else sum.set(rr,8,{v:s.verdict||'–',s:st.txt});
     sum.set(rr,9,{f:`HYPERLINK("#${q}!A1","Open sheet")`,v:'Open sheet',s:link});sum.rowh[rr]=30});
   sum.cf(XK.ref(r,8)+':'+XK.ref(r+E.length-1,8),[{text:'Non-compliant',dxf:1},{text:'Fail',dxf:1},{text:'Pass',dxf:0},{text:'Compliant',dxf:0}]);
   r+=E.length+1;sum.set(r,0,{v:'Each test has its own sheet with the same logos, inputs, formulas and live charts as the PDF report.',s:st.note});
   sum.maxR=Math.max(sum.maxR,r);sum.printArea=`$A$1:$${XK.cn(NC-1)}$${r+1}`;
   return wb.build()}
+// ---------- Dynamic plate load (LWD) ----------
+function xDPL(sh,r,st,raw,NC){const drops=raw.drops,n=drops.length;
+  r=xSec(sh,r,'DYNAMIC PLATE LOAD (LWD) · ASTM E2583 · INPUTS & CALCULATIONS',st,NC);
+  const items=[['Plate diameter (mm)',raw.dia,0],['Plate rigidity factor, A (rigid = pi/2, flexible = 2)',raw.A,4],["Poisson's ratio",raw.nu,2],['Falling mass (kg) · optional',raw.mass,1],['Drop height (mm) · optional',raw.h,0],['Required minimum E (MPa) · optional',raw.req,1]];
+  const IR={};items.forEach((it,i)=>{IR[i]=r+i;sh.set(r+i,0,{v:it[0],s:st.lab});sh.set(r+i,1,{v:it[1]==null?null:it[1],s:st.inp(it[2])})});r+=items.length;
+  const B=i=>`$B$${IR[i]+1}`,rR=r,rA=r+1,Rv=raw.dia/2,area=Math.PI*(raw.dia/2000)**2;
+  sh.set(rR,0,{v:'Plate radius, R (mm)',s:st.lab});sh.set(rR,1,{f:`${B(0)}/2`,v:Rv,s:st.calc(1)});
+  sh.set(rA,0,{v:'Plate area (m²)',s:st.lab});sh.set(rA,1,{f:`PI()*(${B(0)}/2000)^2`,v:area,s:st.calc(5)});r+=3;
+  const rH=r;['Drop','Drop no.','Type','Force (kN)','Stress (kPa)','Deflection (mm)','E (MPa)'].forEach((t,i)=>sh.set(rH,i,{v:t,s:st.th}));sh.rowh[rH]=28;
+  const r0=rH+1,rN=r0+n-1;let si=0,ti=0;const Ev=[],sv=[];
+  drops.forEach((x,i)=>{const rr=r0+i,n1=rr+1,s=x.F/area,E=raw.A*(1-raw.nu**2)*s/1000*Rv/x.d;Ev.push(E);sv.push(s);
+    sh.set(rr,0,{v:(x.t==='S'?'S'+(++si):'T'+(++ti)),s:st.txt});sh.set(rr,1,{v:i+1,s:st.calc(0)});sh.set(rr,2,{v:x.t==='S'?'Seating':'Test',s:st.inT});
+    sh.set(rr,3,{v:x.F,s:st.inp(2)});sh.set(rr,4,{f:`D${n1}/$B$${rA+1}`,v:s,s:st.calc(1)});sh.set(rr,5,{v:x.d,s:st.inp(3)});
+    sh.set(rr,6,{f:`${B(1)}*(1-${B(2)}^2)*E${n1}/1000*$B$${rR+1}/F${n1}`,v:E,s:st.calc(1)})});
+  const sN=drops.filter(x=>x.t==='S').length,t0=r0+sN,tr=(c)=>`${c}${t0+1}:${c}${rN+1}`,TE=Ev.slice(sN),TS=sv.slice(sN),TD=drops.slice(sN).map(x=>x.d);
+  const mean=a=>a.reduce((x,y)=>x+y,0)/a.length,mE=mean(TE),sdE=Math.sqrt(TE.reduce((a,x)=>a+(x-mE)**2,0)/(TE.length-1));
+  r=rN+2;const c={};const row=(k,l,f,v,nf,txt)=>{c[k]=r;sh.set(r,0,{v:l,s:st.lab});sh.set(r,1,{f,v,s:txt?st.resT:st.res(nf)});r++};
+  row('ns','Seating drops',`COUNTIF(C${r0+1}:C${rN+1},"Seating")`,sN,0);row('nt','Test drops used',`COUNTIF(C${r0+1}:C${rN+1},"Test")`,TE.length,0);
+  row('s0','Mean peak stress (kPa)',`AVERAGE(${tr('E')})`,mean(TS),1);row('d0','Mean peak deflection (mm)',`AVERAGE(${tr('F')})`,mean(TD),3);
+  row('E','Mean elastic modulus, E (MPa)',`AVERAGE(${tr('G')})`,mE,1);row('sd','Standard deviation (MPa)',`STDEV(${tr('G')})`,sdE,2);
+  row('cov','Coefficient of variation (%)',`B${c.sd+1}/B${c.E+1}*100`,sdE/mE*100,1);
+  const hasReq=raw.req!=null;if(hasReq)row('v','Modulus verdict',`IF(ISNUMBER(${B(5)}),IF(B${c.E+1}>=${B(5)},"Pass","Fail"),"–")`,mE>=raw.req?'Pass':'Fail',0,1);
+  r++;const rm=r;sh.set(rm,0,{v:'Mean line (x1, y1, x2, y2)',s:st.lab});sh.set(rm,1,{v:1,s:st.help(0)});sh.set(rm,2,{f:`B${c.E+1}`,v:mE,s:st.help(1)});sh.set(rm,3,{v:n,s:st.help(0)});sh.set(rm,4,{f:`B${c.E+1}`,v:mE,s:st.help(1)});r++;
+  const refs={dia:{f:B(0),v:raw.dia},nu:{f:B(2),v:raw.nu},ns:{f:`B${c.ns+1}`,v:sN},nt:{f:`B${c.nt+1}`,v:TE.length},s0:{f:`B${c.s0+1}`,v:mean(TS)},d0:{f:`B${c.d0+1}`,v:mean(TD)},E:{f:`B${c.E+1}`,v:mE},sd:{f:`B${c.sd+1}`,v:sdE},cov:{f:`B${c.cov+1}`,v:sdE/mE*100}};
+  if(hasReq){refs.req={f:B(5),v:raw.req};refs.v={f:`B${c.v+1}`,v:mE>=raw.req?'Pass':'Fail'}}
+  const ser=[];if(sN)ser.push({name:'Seating drops',x:sh.rng(r0,1,t0-1,1),y:sh.rng(r0,6,t0-1,6),xv:drops.slice(0,sN).map((x,i)=>i+1),yv:Ev.slice(0,sN),line:1,color:'#8a9a95',marker:'circle',msize:6});
+  ser.push({name:'Test drops',x:sh.rng(t0,1,rN,1),y:sh.rng(t0,6,rN,6),xv:drops.slice(sN).map((x,i)=>sN+i+1),yv:TE,line:1,color:'#17604f',marker:'circle',msize:7});
+  ser.push({name:'Mean E',x:`(${sh.addr(rm,1)},${sh.addr(rm,3)})`,y:`(${sh.addr(rm,2)},${sh.addr(rm,4)})`,xv:[1,n],yv:[mE,mE],line:1,color:'#d01818',marker:'none',dash:'dash'});
+  const chart={name:'Modulus per drop',title:'Elastic modulus per drop',series:ser,xAx:{title:'Drop number',min:0,max:n+1,major:1,nf:'0'},yAx:{title:'Elastic modulus E (MPa)'}};
+  return{end:r+1,refs,chart}}
 
 // ---------- reports: one-page vector PDF + Excel workbook (glue) ----------
 function projRows(){const P=projData(),isV=P.stype==='villa';
@@ -1354,6 +1384,38 @@ VW.all=()=>{const E=curP().rep||[],P=projData();
   const body=E.length?'':bn('w','No tests added yet. Calculate a test, then press "احفظ في التقرير الشامل".');
   if(E.length)setTimeout(allPreview,0);
   return sec('Consolidated project report · '+hx(P.project||''),body+(E.length?`<div class="np"><div class="bn o" id="pmsg" style="direction:ltr;text-align:left">The consolidated PDF is one A4 page. The Excel file has a summary sheet plus one sheet per test (logos, formulas and live charts).</div><div class="pdfbtns"><button onclick="dlPdf()">⬇ Download PDF (1 page)</button><button class="s" onclick="allXlsx()">⬇ Download Excel (all tests)</button><button class="s" onclick="clearRep()">Clear all</button></div></div>${allListHTML(E)}<div id="allprev"></div>`:''))};
+
+const smoothCh=c=>{const o=JSON.parse(JSON.stringify(c));o.series[0].smooth=1;return o};
+function isRepSaved(k,pdf){const sig=k+'|'+JSON.stringify(pdf);return (curP().rep||[]).some(e=>e.key===k&&(e.key+'|'+JSON.stringify(e.pdf))===sig)}
+
+// ---------- Dynamic plate load test (light weight deflectometer) · ASTM E2583 ----------
+const DPL_S=3,DPL_T=5;
+VW.dpl=()=>{let g1='',g2='';
+  for(let i=1;i<=DPL_S;i++)g1+=F('dp_sf'+i,'إسقاط تثبيت '+i+' · القوة (kN)')+F('dp_sd'+i,'إسقاط تثبيت '+i+' · الهبوط (mm)');
+  for(let i=1;i<=DPL_T;i++)g2+=F('dp_tf'+i,'إسقاط قياس '+i+' · القوة (kN)')+F('dp_td'+i,'إسقاط قياس '+i+' · الهبوط (mm)');
+  return sec('بيانات الجهاز واللوحة',`<div class="g">${SEL('dp_dia','قطر اللوحة (mm)',[[100,'100'],[150,'150'],[200,'200'],[300,'300']],300)}${SEL('dp_pt','نوع اللوحة · Plate type',[['rigid','Rigid · A = π/2'],['flex','Flexible · A = 2']],'rigid')}${F('dp_nu','نسبة بواسون ν','0.35')}${F('dp_mass','الكتلة الساقطة (kg) · اختياري')}${F('dp_h','ارتفاع السقوط (mm) · اختياري')}${F('dp_req','أقل معامل مطلوب E (MPa) · اختياري')}</div>`)
+   +sec('إسقاطات التثبيت · Seating drops (اختياري)',`<div class="g">${g1}</div>`)
+   +sec('إسقاطات القياس · Test drops (3 على الأقل)',`<div class="g">${g2}</div>`+hp('المواصفة: 3 إسقاطات تثبيت تُهمل ثم 3 إسقاطات قياس. المعامل بمعادلة Boussinesq: E = A(1−ν²)·σ0·R ÷ d0 (σ0 = القوة ÷ مساحة اللوحة).'))+act('runDPL')};
+function runDPL(){try{saveIn();
+  const dia=+$('#dp_dia').value,R=dia/2,pt=$('#dp_pt').value,A=pt==='rigid'?Math.PI/2:2,nu=n('dp_nu'),req=has('dp_req')?n('dp_req'):null,mass=has('dp_mass')?n('dp_mass'):null,h=has('dp_h')?n('dp_h'):null;
+  if(!(nu>=0&&nu<0.5))throw'نسبة بواسون لازم تكون بين 0 و 0.5';
+  const area=Math.PI*(dia/2000)**2,drops=[];
+  const rd=(t,fk,dk,N)=>{for(let i=1;i<=N;i++){const hf=has(fk+i),hd=has(dk+i);if(!hf&&!hd)continue;if(!hf||!hd)throw'الإسقاط '+i+': أدخل القوة والهبوط معاً';const Fv=n(fk+i),d=n(dk+i);if(!(Fv>0)||!(d>0))throw'الإسقاط '+i+': القوة والهبوط لازم يكونوا أكبر من صفر';const s=Fv/area;drops.push({t,F:Fv,d,s,E:A*(1-nu*nu)*s/1000*R/d})}};
+  rd('S','dp_sf','dp_sd',DPL_S);rd('T','dp_tf','dp_td',DPL_T);
+  const T=drops.filter(x=>x.t==='T'),S_=drops.filter(x=>x.t==='S');
+  if(T.length<3)throw'ASTM E2583: أدخل 3 إسقاطات قياس على الأقل';
+  const mean=a=>a.reduce((x,y)=>x+y,0)/a.length,E=mean(T.map(x=>x.E)),sd=Math.sqrt(T.reduce((a,x)=>a+(x.E-E)**2,0)/(T.length-1)),cov=sd/E*100,s0=mean(T.map(x=>x.s)),d0=mean(T.map(x=>x.d)),ok=req==null?null:E>=req;
+  drops.forEach((x,i)=>x.no=i+1);const N=drops.length;
+  const ser=[];if(S_.length)ser.push({pts:S_.map(x=>[x.no,x.E]),line:1,dots:1,c:'#8a9a95'});
+  ser.push({pts:T.map(x=>[x.no,x.E]),line:1,dots:1,c:'#17604f'});ser.push({pts:[[1,E],[N,E]],line:1,c:'#d01818'});
+  const o={xl:'Drop number (grey = seating, green = test, red = mean E)',yl:'Elastic modulus E (MPa)',x0:0,x1:N+1,xint:N};
+  const html=`<p class="k">E = ${f(E,1)} MPa · CoV ${f(cov,1)}%</p><p>σ0 = ${f(s0,1)} kPa · d0 = ${f(d0,3)} mm · الانحراف المعياري ${f(sd,2)} MPa</p>`+(ok==null?'':bn(ok?'o':'e',ok?'ناجح ✓ · E ≥ '+f(req,1)+' MPa':'غير ناجح ✗ · E < '+f(req,1)+' MPa'))+chart(ser,o);
+  const lab=x=>(x.t==='S'?'S':'T')+(x.t==='S'?S_.indexOf(x)+1:T.indexOf(x)+1);
+  out(html,'dpl',{E,sd,cov,ok,pdf:{title:'Dynamic Plate Load Test Report (LWD) · ASTM E2583',sub:'Light weight deflectometer · modulus by Boussinesq elastic half-space equation',
+    raw:{dia,A,nu,mass,h,req,drops:drops.map(x=>({t:x.t,F:x.F,d:x.d}))},
+    rows:[['Test method','ASTM E2583 · LWD'],['Plate diameter (mm)',f(dia,0)],['Plate type',pt==='rigid'?'Rigid (A = pi/2)':'Flexible (A = 2)'],["Poisson's ratio",f(nu,2)],...(mass!=null?[['Falling mass (kg)',f(mass,1)]]:[]),...(h!=null?[['Drop height (mm)',f(h,0)]]:[]),['Seating drops',S_.length],['Test drops used',T.length],['Mean peak stress (kPa)',f(s0,1)],['Mean peak deflection (mm)',f(d0,3)],['Mean elastic modulus, E (MPa)',f(E,1)],['Standard deviation (MPa)',f(sd,2)],['Coefficient of variation (%)',f(cov,1)],...(req!=null?[['Required minimum E (MPa)',f(req,1)],['Modulus verdict',ok?'Pass':'Fail']]:[]),['Formula','E = A (1 - nu^2) x stress x R / deflection']],
+    table:{head:['Drop','Force (kN)','Stress (kPa)','Deflection (mm)','E (MPa)'],rows:drops.map(x=>[lab(x),f(x.F,2),f(x.s,1),f(x.d,3),f(x.E,1)])},
+    chart:{series:ser,o}}})}catch(e){fail(e)}}
 
 // ---------- navigation
 function go(v){if(document.querySelector('#v input,#v select'))saveIn();S.v=v;save();scrollTo(0,0);render()}
